@@ -1,0 +1,48 @@
+// App.jsx
+import React from 'react';
+
+const leads = [
+  { name: "John Doe", contact: "john@example.com", source: "Facebook", status: "New", rep: "Ravi", updated: "2025-08-01" },
+  { name: "Jane Smith", contact: "jane@gmail.com", source: "Google", status: "Contacted", rep: "Anita", updated: "2025-08-03" },
+];
+
+export default function LeadListing() {
+  return (
+    <div className="p-6 font-sans">
+      <h1 className="text-2xl font-bold mb-4">Lead Listing</h1>
+      
+      {/* Filters */}
+      <div className="flex gap-4 mb-4">
+        <select className="border p-2 rounded"><option>Status</option></select>
+        <select className="border p-2 rounded"><option>Source</option></select>
+        <select className="border p-2 rounded"><option>Assigned To</option></select>
+      </div>
+
+      {/* Table */}
+      <table className="w-full border text-sm">
+        <thead className="bg-gray-100">
+          <tr>
+            <th className="p-2 border">Name</th>
+            <th className="p-2 border">Contact</th>
+            <th className="p-2 border">Source</th>
+            <th className="p-2 border">Status</th>
+            <th className="p-2 border">Rep</th>
+            <th className="p-2 border">Updated</th>
+          </tr>
+        </thead>
+        <tbody>
+          {leads.map((lead, index) => (
+            <tr key={index} className="text-center">
+              <td className="p-2 border">{lead.name}</td>
+              <td className="p-2 border">{lead.contact}</td>
+              <td className="p-2 border">{lead.source}</td>
+              <td className="p-2 border">{lead.status}</td>
+              <td className="p-2 border">{lead.rep}</td>
+              <td className="p-2 border">{lead.updated}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}

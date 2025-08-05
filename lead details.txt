@@ -1,0 +1,87 @@
+// LeadDetailsAlt.jsx
+import React from 'react';
+
+const lead = {
+  name: "Amit Kumar",
+  phone: "+91 98765 12345",
+  email: "amitkumar@gmail.com",
+  source: "Facebook Ads",
+  status: "New",
+  assignedTo: "Sunita Rao",
+  interactions: [
+    { date: "2025-08-01", action: "Lead received from Facebook Ads" },
+    { date: "2025-08-02", action: "Initial call - No response" },
+    { date: "2025-08-04", action: "Follow-up scheduled for 2025-08-06" },
+  ],
+};
+
+export default function LeadDetailsAlt() {
+  return (
+    <div className="p-6 max-w-6xl mx-auto font-sans">
+      <h1 className="text-2xl font-bold mb-6">Lead Details</h1>
+      <div className="flex gap-8">
+        {/* Left - Lead Info */}
+        <div className="w-1/2 bg-white rounded shadow p-6">
+          <h2 className="text-lg font-semibold mb-4">Lead Overview</h2>
+          <div className="space-y-4 text-gray-800">
+            <div>
+              <p className="text-sm text-gray-500">Full Name</p>
+              <p className="font-medium">{lead.name}</p>
+            </div>
+            <div>
+              <p className="text-sm text-gray-500">Phone</p>
+              <p className="font-medium">{lead.phone}</p>
+            </div>
+            <div>
+              <p className="text-sm text-gray-500">Email</p>
+              <p className="font-medium">{lead.email}</p>
+            </div>
+            <div>
+              <p className="text-sm text-gray-500">Lead Source</p>
+              <p className="font-medium">{lead.source}</p>
+            </div>
+            <div>
+              <p className="text-sm text-gray-500">Status</p>
+              <p className="font-medium text-blue-600">{lead.status}</p>
+            </div>
+            <div>
+              <p className="text-sm text-gray-500">Assigned To</p>
+              <p className="font-medium">{lead.assignedTo}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Right - Timeline + Actions */}
+        <div className="w-1/2 flex flex-col gap-6">
+          {/* Timeline */}
+          <div className="bg-gray-50 rounded shadow p-6">
+            <h2 className="text-lg font-semibold mb-3">Interaction Timeline</h2>
+            <ul className="space-y-2 text-sm">
+              {lead.interactions.map((item, index) => (
+                <li key={index}>
+                  <span className="text-gray-600 font-semibold">{item.date}</span> — {item.action}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Actions */}
+          <div className="bg-white rounded shadow p-6">
+            <h2 className="text-lg font-semibold mb-3">Actions</h2>
+            <div className="flex gap-4">
+              <button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                Add Note
+              </button>
+              <button className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                Schedule Call
+              </button>
+              <button className="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600">
+                Reassign
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
